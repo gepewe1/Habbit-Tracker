@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Habit Tracker & Kaji Ulang Tracker — Prosus Inten</title>
+<meta name="description" content="Aplikasi pengisi Weekly Habit Tracker dan Kaji Ulang Tracker Prosus Inten. Tersimpan otomatis, bisa dicetak / diekspor PDF.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="brand">
+    <div class="logo">INTEN</div>
+    <div>
+      <strong>PROSUS INTEN</strong>
+      <small>Belajar Sesuai Cara Kerja Otak — Jawa Timur</small>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="btnExport" class="btn ghost">⬇ Export JSON</button>
+    <label class="btn ghost file-label">⬆ Import JSON
+      <input type="file" id="fileImport" accept="application/json" hidden>
+    </label>
+    <button id="btnPrint" class="btn primary">🖨 Cetak / Simpan PDF</button>
+    <button id="btnReset" class="btn danger">↺ Reset</button>
+  </div>
+</header>
+
+<nav class="tabs no-print">
+  <button class="tab active" data-tab="habit">📅 Weekly Habit Tracker</button>
+  <button class="tab" data-tab="kaji">📚 Kaji Ulang Tracker</button>
+</nav>
+
+<!-- ============ TAB 1: WEEKLY HABIT TRACKER ============ -->
+<main id="tab-habit" class="sheet active">
+  <h1>WEEKLY<br>HABIT TRACKER</h1>
+
+  <div class="meta-row">
+    <label>Month: <input type="text" id="habitMonth" placeholder="Contoh: Desember 2026"></label>
+    <label>Week: <input type="text" id="habitWeek" placeholder="Contoh: 1"></label>
+  </div>
+
+  <div class="stats no-print" id="habitStats"></div>
+
+  <div class="table-wrap">
+    <table class="habit-table">
+      <thead>
+        <tr>
+          <th class="col-waktu">WAKTU</th>
+          <th class="col-habit">HABITS LIST</th>
+          <th>SUN</th><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SAT</th>
+          <th class="no-print col-del"></th>
+        </tr>
+      </thead>
+      <tbody id="habitBody"></tbody>
+    </table>
+  </div>
+
+  <button id="btnAddHabit" class="btn primary no-print">+ Tambah Habit</button>
+  <p class="hint no-print">Klik kotak hari untuk memberi centang. Semua isian tersimpan otomatis di browser ini (localStorage).</p>
+</main>
+
+<!-- ============ TAB 2: KAJI ULANG TRACKER ============ -->
+<main id="tab-kaji" class="sheet">
+  <h1 class="hand">KAJI ULANG TRACKER</h1>
+
+  <div class="meta-row kaji-meta">
+    <label class="boxed">NAMA : <input type="text" id="kajiNama" placeholder="Nama siswa"></label>
+    <label class="boxed">BULAN : 
+      <input type="month" id="kajiBulan">
+    </label>
+    <div class="legend boxed">
+      <div>✓ &nbsp;🤩 SANGAT PUAS</div>
+      <div>✕ &nbsp;😡 KURANG PUAS</div>
+    </div>
+  </div>
+
+  <div class="stats no-print" id="kajiStats"></div>
+
+  <div class="table-wrap">
+    <table class="kaji-table">
+      <thead>
+        <tr>
+          <th>TANGGAL</th>
+          <th class="col-mapel">MATA PELAJARAN</th>
+          <th>0,5</th><th>1</th><th>1,5</th><th>2</th><th>2,5</th><th>3</th><th>3,5</th>
+          <th>EMOJI<br>REFLEKSI</th>
+        </tr>
+      </thead>
+      <tbody id="kajiBody"></tbody>
+    </table>
+  </div>
+
+  <p class="hint">
+    Klik sel durasi untuk mengisi: kosong → <b>✓</b> (sangat puas) → <b>✕</b> (kurang puas) → kosong.
+    Angka di atas sel adalah durasi belajar dalam <b>jam</b>.
+  </p>
+  <p class="footer-note">Ukur kinerjamu sendiri : 😡 (Kurang puas), 🙁 (tidak puas), 😐 (biasa saja), 🙂 (puas), 🤩 (sangat puas)</p>
+</main>
+
+<footer class="no-print site-footer">
+  Habit Tracker — Prosus Inten Jawa Timur • Data hanya tersimpan di perangkatmu, tidak dikirim ke server mana pun.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
